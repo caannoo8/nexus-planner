@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus - Organizador Personal</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#b026ff">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="nexus.css">
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <header class="top-nav">
+        <div class="logo">
+            <span class="logo-icon">✧</span>
+            <h1>NEXUS <span class="logo-sub">WORKSPACE</span></h1>
+        </div>
+        <div class="date-display" id="current-date">Cargando fecha...</div>
+    </header>
+
+    <main class="dashboard-container">
+        
+        <!-- Left Column: Timeline / Agenda -->
+        <section class="panel timeline-panel">
+            <div class="panel-header">
+                <h2>Línea de Tiempo ⏱️</h2>
+                <p>Arrastra tareas a tus horas de trabajo</p>
+            </div>
+            
+            <div class="timeline-container" id="timeline">
+                <!-- Se generan dinámicamente con JS -->
+            </div>
+        </section>
+
+        <!-- Right Column: Task Management (Kanban) -->
+        <section class="panel kanban-panel">
+            <div class="panel-header">
+                <h2>Gestor de Tareas 📋</h2>
+                <div class="add-task-container">
+                    <input type="text" id="new-task-input" placeholder="¿Qué necesitas hacer hoy? (Presiona Enter)">
+                    <button id="add-task-btn">✚</button>
+                </div>
+            </div>
+
+            <div class="kanban-board">
+                <div class="kanban-column" id="col-todo">
+                    <h3>POR HACER</h3>
+                    <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+                        <!-- Tareas de ejemplo -->
+                    </div>
+                </div>
+                
+                <div class="kanban-column" id="col-progress">
+                    <h3 style="color: #00e5ff;">EN PROGRESO</h3>
+                    <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    </div>
+                </div>
+                
+                <div class="kanban-column" id="col-done">
+                    <h3 style="color: #1de9b6;">TERMINADO</h3>
+                    <div class="task-list" ondrop="drop(event)" ondragover="allowDrop(event)">
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <script src="nexus.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registrado', reg))
+                    .catch(err => console.error('Error al registrar Service Worker', err));
+            });
+        }
+    </script>
+</body>
+</html>
